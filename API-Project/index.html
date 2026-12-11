@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast &amp; Aura — Smart Café Discovery by Mood &amp; Vibe</title>
+  <meta
+    name="description"
+    content="Discover cafés near you or in Surat, Adajan, and Vesu by mood, vibe, and preferences with transparent match explanations."
+  />
+
+  <!-- Bootstrap 5.3 CSS (official CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Base design system, tokens & Bootstrap overrides -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Progressive CSS/SVG animations layer (populated step-by-step in STEP 4) -->
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a class="ra-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       NAVBAR: Brand identity, section navigation, and visible Demo Data badge
+       ===================================================================== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top ra-navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="ra-brand-mark" aria-hidden="true">R</span>
+        <span>Roast <span class="fw-light opacity-75">&amp; Aura</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3">
+        <!-- Updated dynamically by js/app.js to reflect live OpenStreetMap + Datamuse mode -->
+        <span id="dataModeBadge" class="ra-demo-badge" title="Live café data from OpenStreetMap (with Sample price/rating badges)">
+          <span class="ra-demo-dot" aria-hidden="true"></span>
+          <span>Live OSM Data</span>
+        </span>
+
+        <button
+          class="navbar-toggler border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#hero">Discover</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#vibes">Vibes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#results">Cafés</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#atmosphere-gallery">Atmosphere</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#brew-lookbook">Lookbook</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         SECTION 1: HERO + LOCATION & SEARCH PANEL
+         =================================================================== -->
+    <header id="hero" class="ra-hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5 mb-4">
+          <div class="col-lg-7">
+            <span class="ra-eyebrow">Mood-First Café Discovery</span>
+            <h1 class="display-4 fw-bold ra-font-serif mb-3">
+              Find Cafés That Match Your Mood, Not Just Your Street.
+            </h1>
+            <p class="lead ra-lead mb-4">
+              Pick your location—around you via GPS or an area like Surat, Adajan, or Vesu—choose
+              one or more vibes, and see exactly why each café fits.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a id="heroChooseVibeBtn" href="#vibes" class="btn btn-ra-primary">Choose Your Vibe</a>
+              <a id="heroBrowseCafesBtn" href="#results" class="btn btn-ra-outline">Browse Recommended Cafés</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ra-hero-visual">
+              <!-- Inline vector café dusk scene (zero broken external image links) -->
+              <svg
+                viewBox="0 0 520 300"
+                class="w-100 rounded-3"
+                role="img"
+                aria-label="Warm evening café terrace overlooking golden hour horizon"
+              >
+                <defs>
+                  <linearGradient id="raHeroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c1810" />
+                    <stop offset="55%" stop-color="#6b3019" />
+                    <stop offset="100%" stop-color="#e07a38" />
+                  </linearGradient>
+                  <radialGradient id="raHeroLamp" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="70%" stop-color="#f3b664" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#f3b664" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="520" height="300" rx="14" fill="url(#raHeroSky)" />
+                <circle cx="380" cy="115" r="76" fill="url(#raHeroLamp)" />
+                <circle cx="380" cy="115" r="28" fill="#fef3c7" opacity="0.9" />
+                <path d="M0 210 Q135 168 270 205 T520 185 L520 300 L0 300 Z" fill="#2a1912" opacity="0.82" />
+                <path d="M0 245 Q175 215 350 248 T520 232 L520 300 L0 300 Z" fill="#170e0a" />
+                <!-- Stylized steaming coffee cup silhouette -->
+                <rect x="82" y="176" width="66" height="52" rx="10" fill="#f7efe6" opacity="0.92" />
+                <path d="M148 186 C168 186 168 214 148 214" fill="none" stroke="#f7efe6" stroke-width="6" opacity="0.92" />
+                <path d="M102 162 Q94 146 106 132" fill="none" stroke="#f3b664" stroke-width="3" stroke-linecap="round" />
+                <path d="M122 160 Q114 142 126 126" fill="none" stroke="#f3b664" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top border-secondary border-opacity-25">
+                <span class="small ra-lead mb-0">Transparent attribute &amp; vibe scoring</span>
+                <span class="ra-font-mono small text-warning">9 Moods</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Selector & Search Panel -->
+        <section class="ra-search-panel" aria-label="Search cafés by location and keyword">
+          <form id="cafeSearchForm" class="row g-3 align-items-end" novalidate>
+            <div class="col-md-5">
+              <label for="locationInput" class="form-label small fw-semibold text-light">
+                City or Neighborhood
+              </label>
+              <input
+                type="text"
+                id="locationInput"
+                class="form-control ra-form-control"
+                placeholder="e.g., Surat, Adajan, Vesu, Piplod"
+                value="Surat"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="keywordInput" class="form-label small fw-semibold text-light">
+                Optional Keyword (coffee, matcha, rooftop...)
+              </label>
+              <input
+                type="text"
+                id="keywordInput"
+                class="form-control ra-form-control"
+                placeholder="Search by café name, drink, or style"
+              />
+            </div>
+
+            <div class="col-md-3 d-grid d-sm-flex gap-2">
+              <button type="submit" id="searchBtn" class="btn btn-ra-primary flex-grow-1">
+                Find Cafés
+              </button>
+              <button
+                type="button"
+                id="useLocationBtn"
+                class="btn btn-ra-outline"
+                title="Use your browser GPS coordinates"
+              >
+                Use GPS
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick area shortcuts + live status region -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3 border-top border-secondary border-opacity-25">
+            <div id="quickAreasBar" class="d-flex flex-wrap align-items-center gap-2">
+              <span class="small ra-text-muted">Quick areas:</span>
+              <button type="button" id="quickAreaSurat" class="ra-quick-city" data-area="Surat">Surat (All)</button>
+              <button type="button" id="quickAreaAdajan" class="ra-quick-city" data-area="Adajan">Adajan</button>
+              <button type="button" id="quickAreaVesu" class="ra-quick-city" data-area="Vesu">Vesu</button>
+              <button type="button" id="quickAreaPiplod" class="ra-quick-city" data-area="Piplod">Piplod</button>
+              <button type="button" id="quickAreaCityLight" class="ra-quick-city" data-area="City Light">City Light</button>
+            </div>
+            <div id="locationStatus" class="small ra-font-mono text-warning" aria-live="polite">
+              Ready to search live OpenStreetMap cafés around Surat
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         SECTION 2: VIBE SELECTOR (9 MULTI-SELECT MOOD CARDS)
+         =================================================================== -->
+    <section id="vibes" class="ra-section ra-section-alt">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="ra-eyebrow">Step 1 &bull; Select One or More Vibes</span>
+            <h2 class="h1 fw-bold ra-font-serif mb-2">What Kind of Café Energy Today?</h2>
+            <p class="ra-lead mb-0">
+              Combine multiple moods—like <em>Cozy &amp; Warm</em> + <em>Peaceful &amp; Study-Friendly</em>—to
+              rank cafés by weighted attribute matches.
+            </p>
+          </div>
+          <button type="button" id="clearVibesBtn" class="btn btn-ra-outline btn-sm align-self-start align-self-md-end">
+            Clear Selected Vibes
+          </button>
+        </div>
+
+        <div id="vibeGrid" class="row g-3 g-md-4" role="group" aria-label="Café vibe categories">
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeCozy" class="ra-vibe-card" data-vibe="cozy" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 01</span>
+                <h3 class="h5 fw-bold mb-1">Cozy &amp; Warm</h3>
+                <p class="small ra-lead mb-0">Soft lighting, artisan bakes, warm timber &amp; comfort brews.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeAesthetic" class="ra-vibe-card" data-vibe="aesthetic" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 02</span>
+                <h3 class="h5 fw-bold mb-1">Aesthetic &amp; Instagrammable</h3>
+                <p class="small ra-lead mb-0">Photogenic interiors, latte art, curated light &amp; visual corners.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeVintage" class="ra-vibe-card" data-vibe="vintage" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 03</span>
+                <h3 class="h5 fw-bold mb-1">Vintage &amp; Retro</h3>
+                <p class="small ra-lead mb-0">Vinyl warmth, antique brass, heritage Irani &amp; classic charm.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeMinimalist" class="ra-vibe-card" data-vibe="minimalist" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 04</span>
+                <h3 class="h5 fw-bold mb-1">Modern &amp; Minimalist</h3>
+                <p class="small ra-lead mb-0">Clean architectural lines, single-origin pour-overs, calm order.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeNature" class="ra-vibe-card" data-vibe="nature" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 05</span>
+                <h3 class="h5 fw-bold mb-1">Nature &amp; Garden</h3>
+                <p class="small ra-lead mb-0">Courtyard greenery, outdoor patio seating, fresh air &amp; plants.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeLuxury" class="ra-vibe-card" data-vibe="luxury" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 06</span>
+                <h3 class="h5 fw-bold mb-1">Luxury &amp; Premium</h3>
+                <p class="small ra-lead mb-0">Refined service, specialty tasting flights &amp; upscale lounges.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeStudy" class="ra-vibe-card" data-vibe="study" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 07</span>
+                <h3 class="h5 fw-bold mb-1">Peaceful &amp; Study-Friendly</h3>
+                <p class="small ra-lead mb-0">Reliable Wi-Fi, quiet corners, power outlets &amp; long-stay comfort.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeRomantic" class="ra-vibe-card" data-vibe="romantic" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 08</span>
+                <h3 class="h5 fw-bold mb-1">Romantic &amp; Relaxing</h3>
+                <p class="small ra-lead mb-0">Candlelit evenings, rooftop views, acoustic calm &amp; desserts.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <button type="button" id="vibeUnique" class="ra-vibe-card" data-vibe="unique" aria-pressed="false">
+              <div>
+                <span class="ra-vibe-tag">Mood 09</span>
+                <h3 class="h5 fw-bold mb-1">Unique &amp; Experimental</h3>
+                <p class="small ra-lead mb-0">Nitro infusions, botanical mocktails, concept spaces &amp; roasteries.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: DYNAMIC FILTERS & RECOMMENDED CAFÉS RESULTS
+         =================================================================== -->
+    <section id="results" class="ra-section">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="ra-eyebrow">Step 2 &bull; Refine &amp; Explore</span>
+            <h2 class="h1 fw-bold ra-font-serif mb-1">Recommended Cafés</h2>
+            <p id="resultsSummary" class="ra-lead mb-0" aria-live="polite">
+              Loading live cafés from OpenStreetMap&hellip;
+            </p>
+          </div>
+          <div>
+            <label for="sortSelect" class="visually-hidden">Sort cafés</label>
+            <select id="sortSelect" class="form-select ra-form-select form-select-sm">
+              <option value="score">Sort: Best Vibe Match</option>
+              <option value="distance">Sort: Nearest First</option>
+              <option value="name">Sort: Name A-Z</option>
+              <option value="rating">Sort: Highest Rated (Sample)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Filters Container: app.js will show only filters supported by active data -->
+        <aside id="filtersPanel" class="ra-filter-bar mb-4" aria-label="Café filters">
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-4 col-xl-2" data-filter-group="budget">
+              <label for="filterBudget" class="form-label small text-light mb-1">Budget</label>
+              <select id="filterBudget" class="form-select form-select-sm ra-form-select">
+                <option value="all">Any budget</option>
+                <option value="1">$ Budget</option>
+                <option value="2">$$ Moderate</option>
+                <option value="3">$$$ Upscale</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2" data-filter-group="rating">
+              <label for="filterRating" class="form-label small text-light mb-1">Min Rating</label>
+              <select id="filterRating" class="form-select form-select-sm ra-form-select">
+                <option value="0">Any rating</option>
+                <option value="4.0">4.0+ stars</option>
+                <option value="4.5">4.5+ stars</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2" data-filter-group="distance">
+              <label for="filterDistance" class="form-label small text-light mb-1">Max Distance</label>
+              <select id="filterDistance" class="form-select form-select-sm ra-form-select">
+                <option value="999">Any distance</option>
+                <option value="2">Within 2 km</option>
+                <option value="5">Within 5 km</option>
+                <option value="10">Within 10 km</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2" data-filter-group="food">
+              <label for="filterFood" class="form-label small text-light mb-1">Food Preference</label>
+              <select id="filterFood" class="form-select form-select-sm ra-form-select">
+                <option value="all">All menus</option>
+                <option value="veg">Vegetarian-friendly</option>
+                <option value="vegan">Vegan options</option>
+                <option value="bakery">Bakery &amp; Desserts</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2" data-filter-group="seating">
+              <label for="filterSeating" class="form-label small text-light mb-1">Seating</label>
+              <select id="filterSeating" class="form-select form-select-sm ra-form-select">
+                <option value="all">Indoor &amp; Outdoor</option>
+                <option value="outdoor">Outdoor seating</option>
+                <option value="indoor">Indoor cozy</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2 d-flex flex-column gap-1">
+              <div class="form-check" data-filter-group="wifi">
+                <input class="form-check-input" type="checkbox" id="filterWifi" />
+                <label class="form-check-label small text-light" for="filterWifi">Free Wi-Fi</label>
+              </div>
+              <div class="form-check" data-filter-group="pets">
+                <input class="form-check-input" type="checkbox" id="filterPets" />
+                <label class="form-check-label small text-light" for="filterPets">Pet-friendly</label>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top border-secondary border-opacity-25">
+            <span id="sampleDataNotice" class="ra-osm-note">
+              Real café names, locations, hours &amp; amenities come from OpenStreetMap. Budget &amp; rating are marked <strong>Sample</strong> because OSM does not store prices or star ratings.
+            </span>
+            <button type="button" id="resetFiltersBtn" class="btn btn-ra-outline btn-sm py-1 px-3">
+              Reset Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Error / Live Alert Region -->
+        <div id="resultsFeedback" class="mb-4" aria-live="polite"></div>
+
+        <!-- Café Results Grid (populated dynamically in Step 3; static sample layout preview below) -->
+        <div id="cafeResultsGrid" class="row g-4">
+          <!-- Preview Card 1 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="ra-cafe-card">
+              <div class="ra-cafe-media">
+                <svg viewBox="0 0 400 250" role="img" aria-label="Warm courtyard café illustration">
+                  <rect width="400" height="250" fill="#2c1d16" />
+                  <circle cx="310" cy="72" r="46" fill="#f3b664" opacity="0.28" />
+                  <rect x="44" y="135" width="312" height="80" rx="12" fill="#1b120e" />
+                  <text x="200" y="128" text-anchor="middle" fill="#f7efe6" font-family="Georgia, serif" font-size="20">
+                    Banyan Courtyard Brews
+                  </text>
+                </svg>
+                <span class="ra-match-pill">94% Match</span>
+                <span class="ra-price-pill">$$</span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">Banyan Courtyard Brews</h3>
+                    <span class="small ra-font-mono text-warning">&#9733; 4.7 (312)</span>
+                  </div>
+                  <p class="small ra-text-muted mb-2">Vesu Canal Road, Surat &bull; 1.4 km away</p>
+                  <p class="small ra-lead mb-3">
+                    Shaded garden courtyard with slow pour-overs, acoustic playlists, and breezy evening tables.
+                  </p>
+                  <div class="d-flex flex-wrap gap-1 mb-3">
+                    <span class="ra-vibe-chip">Nature &amp; Garden</span>
+                    <span class="ra-vibe-chip">Cozy &amp; Warm</span>
+                    <span class="ra-facility-chip">Outdoor</span>
+                    <span class="ra-facility-chip">Pet-Friendly</span>
+                    <span class="ra-facility-chip">Wi-Fi</span>
+                  </div>
+                  <div class="ra-reason-box mb-3">
+                    <strong>Why it matches:</strong> Matches outdoor garden seating, pet-friendly patio, and warm roast profile.
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <a href="cafe.html" class="btn btn-ra-primary btn-sm flex-grow-1">View Details</a>
+                  <a href="#results" class="btn btn-ra-outline btn-sm">Directions</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Preview Card 2 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="ra-cafe-card">
+              <div class="ra-cafe-media">
+                <svg viewBox="0 0 400 250" role="img" aria-label="Minimalist espresso bar illustration">
+                  <rect width="400" height="250" fill="#1d1816" />
+                  <rect x="65" y="55" width="270" height="140" rx="14" fill="#2c221d" stroke="#e07a38" stroke-opacity="0.4" />
+                  <text x="200" y="130" text-anchor="middle" fill="#f7efe6" font-family="Georgia, serif" font-size="20">
+                    Kanso Espresso Lab
+                  </text>
+                </svg>
+                <span class="ra-match-pill">90% Match</span>
+                <span class="ra-price-pill">$$</span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">Kanso Espresso Lab</h3>
+                    <span class="small ra-font-mono text-warning">&#9733; 4.8 (245)</span>
+                  </div>
+                  <p class="small ra-text-muted mb-2">Adajan Patiya, Surat &bull; 2.1 km away</p>
+                  <p class="small ra-lead mb-3">
+                    Concrete-and-oak micro-roastery built for deep focus, quiet study hours, and precision brews.
+                  </p>
+                  <div class="d-flex flex-wrap gap-1 mb-3">
+                    <span class="ra-vibe-chip">Modern &amp; Minimalist</span>
+                    <span class="ra-vibe-chip">Study-Friendly</span>
+                    <span class="ra-facility-chip">Fast Wi-Fi</span>
+                    <span class="ra-facility-chip">Indoor Quiet</span>
+                  </div>
+                  <div class="ra-reason-box mb-3">
+                    <strong>Why it matches:</strong> High rating, reliable Wi-Fi, and minimalist pour-over bar tags.
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <a href="cafe.html" class="btn btn-ra-primary btn-sm flex-grow-1">View Details</a>
+                  <a href="#results" class="btn btn-ra-outline btn-sm">Directions</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Preview Card 3 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="ra-cafe-card">
+              <div class="ra-cafe-media">
+                <svg viewBox="0 0 400 250" role="img" aria-label="Heritage vintage tea & coffee house illustration">
+                  <rect width="400" height="250" fill="#281a14" />
+                  <circle cx="200" cy="125" r="78" fill="#e07a38" opacity="0.2" />
+                  <text x="200" y="130" text-anchor="middle" fill="#f7efe6" font-family="Georgia, serif" font-size="20">
+                    Old Clockwork Roastery
+                  </text>
+                </svg>
+                <span class="ra-match-pill">86% Match</span>
+                <span class="ra-price-pill">$</span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">Old Clockwork Roastery</h3>
+                    <span class="small ra-font-mono text-warning">&#9733; 4.6 (410)</span>
+                  </div>
+                  <p class="small ra-text-muted mb-2">Ghod Dod Road, Surat &bull; 3.0 km away</p>
+                  <p class="small ra-lead mb-3">
+                    Brass lanterns, retro vinyl shelves, cardamom bun pairings, and velvet corner booths.
+                  </p>
+                  <div class="d-flex flex-wrap gap-1 mb-3">
+                    <span class="ra-vibe-chip">Vintage &amp; Retro</span>
+                    <span class="ra-vibe-chip">Romantic</span>
+                    <span class="ra-facility-chip">Veg Bakery</span>
+                    <span class="ra-facility-chip">Indoor</span>
+                  </div>
+                  <div class="ra-reason-box mb-3">
+                    <strong>Why it matches:</strong> Matches vintage décor keywords, warm bakery menu, and budget tier.
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <a href="cafe.html" class="btn btn-ra-primary btn-sm flex-grow-1">View Details</a>
+                  <a href="#results" class="btn btn-ra-outline btn-sm">Directions</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: ATMOSPHERE GALLERY STRIP (HOME FOR PHOTO TRAIL IN STEP 4)
+         =================================================================== -->
+    <section id="atmosphere-gallery" class="ra-section ra-section-alt">
+      <div class="container">
+        <div class="mb-4">
+          <span class="ra-eyebrow">Visual Mood Strip</span>
+          <h2 class="h1 fw-bold ra-font-serif mb-2">Atmospheres Across the City</h2>
+          <p class="ra-lead mb-0">
+            Four sensory vignettes capturing the textures behind our mood scoring rules.
+          </p>
+        </div>
+
+        <div class="row g-3 g-md-4">
+          <div class="col-6 col-lg-3">
+            <figure class="ra-gallery-card mb-0">
+              <svg viewBox="0 0 320 220" class="w-100" role="img" aria-label="Golden hour patio silhouette">
+                <rect width="320" height="220" fill="#2e1b12" />
+                <circle cx="240" cy="65" r="38" fill="#f3b664" opacity="0.7" />
+                <path d="M0 165 Q100 120 200 160 T320 145 L320 220 L0 220 Z" fill="#180f0a" />
+              </svg>
+              <figcaption class="p-3">
+                <div class="fw-semibold small">Golden Hour Terrace</div>
+                <small class="ra-text-muted">Romantic &amp; Relaxing</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <figure class="ra-gallery-card mb-0">
+              <svg viewBox="0 0 320 220" class="w-100" role="img" aria-label="Botanical courtyard leaves">
+                <rect width="320" height="220" fill="#16241b" />
+                <circle cx="110" cy="110" r="54" fill="#74a87e" opacity="0.35" />
+                <circle cx="205" cy="95" r="46" fill="#74a87e" opacity="0.25" />
+              </svg>
+              <figcaption class="p-3">
+                <div class="fw-semibold small">Leafy Courtyard</div>
+                <small class="ra-text-muted">Nature &amp; Garden</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <figure class="ra-gallery-card mb-0">
+              <svg viewBox="0 0 320 220" class="w-100" role="img" aria-label="Architectural pour-over counter">
+                <rect width="320" height="220" fill="#1b1817" />
+                <rect x="70" y="55" width="180" height="110" fill="none" stroke="#f7efe6" stroke-opacity="0.35" stroke-width="2" />
+                <line x1="70" y1="130" x2="250" y2="130" stroke="#e07a38" stroke-width="3" />
+              </svg>
+              <figcaption class="p-3">
+                <div class="fw-semibold small">Quiet Pour-Over Bar</div>
+                <small class="ra-text-muted">Modern &amp; Minimalist</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <figure class="ra-gallery-card mb-0">
+              <svg viewBox="0 0 320 220" class="w-100" role="img" aria-label="Experimental tasting alchemy">
+                <rect width="320" height="220" fill="#241524" />
+                <polygon points="160,38 235,175 85,175" fill="none" stroke="#f3b664" stroke-width="3" />
+                <circle cx="160" cy="130" r="24" fill="#e07a38" opacity="0.5" />
+              </svg>
+              <figcaption class="p-3">
+                <div class="fw-semibold small">Botanical Alchemy</div>
+                <small class="ra-text-muted">Unique &amp; Experimental</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: BREW & VIBE LOOKBOOK (HOME FOR 3D BOOK FLIP IN STEP 4)
+         =================================================================== -->
+    <section id="brew-lookbook" class="ra-section">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="ra-eyebrow">Editorial Guide</span>
+          <h2 class="h1 fw-bold ra-font-serif mb-2">The Mood &amp; Roast Field Guide</h2>
+          <p class="ra-lead mx-auto mb-0">
+            How we pair spatial details, lighting, and brew craft to recommend the right room.
+          </p>
+        </div>
+
+        <div class="ra-book-shell">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-6 border-end border-secondary border-opacity-25 pe-md-4">
+              <span class="ra-font-mono small text-warning">CHAPTER 01</span>
+              <h3 class="h4 fw-bold ra-font-serif mt-1 mb-2">Reading Café Signals</h3>
+              <p class="small ra-lead mb-0">
+                Outdoor patio tags, vegan/bakery specialties, quiet Wi-Fi availability, and price tier
+                each contribute transparent weighted points toward your selected mood.
+              </p>
+            </div>
+            <div class="col-md-6 ps-md-4">
+              <span class="ra-font-mono small text-warning">CHAPTER 02</span>
+              <h3 class="h4 fw-bold ra-font-serif mt-1 mb-2">Zero Faked Metrics</h3>
+              <p class="small ra-lead mb-0">
+                When you plug your own Places API into <code>js/config.js</code>, any missing rating,
+                price, or amenity is hidden honestly rather than invented.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="mainFooter" class="ra-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <strong class="text-light">Roast &amp; Aura</strong> &mdash; Smart Café Discovery Platform
+      </div>
+      <div class="small text-md-end">
+        Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">OpenStreetMap contributors, ODbL</a> &bull; Word similarity by Datamuse
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 Bundle JS (official CDN, for navbar collapse) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- App Logic (Modular plain JS: Storage -> API -> Scoring -> UI -> Coordinator) -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

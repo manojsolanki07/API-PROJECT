@@ -1,0 +1,539 @@
+/* ==========================================================================
+   ROAST & AURA — Base Design System & Bootstrap 5 Overrides
+   Step 2: Clean static UI foundation (no animations yet)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (CSS Custom Properties)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Warm Espresso & Crema Surfaces */
+  --ra-bg-espresso: #140f0c;
+  --ra-bg-roast: #1f1713;
+  --ra-bg-elevated: #291e19;
+  --ra-bg-card: rgba(38, 28, 23, 0.9);
+  --ra-bg-input: #19130f;
+
+  /* High-Contrast Typography Colors */
+  --ra-text-oat: #f7efe6;
+  --ra-text-latte: #d4c3b3;
+  --ra-text-cocoa: #a69282;
+
+  /* Brand & Semantic Accents */
+  --ra-accent-caramel: #e07a38;
+  --ra-accent-caramel-hover: #ee8c4c;
+  --ra-accent-crema: #f3b664;
+  --ra-accent-matcha: #74a87e;
+  --ra-accent-berry: #d96b6b;
+
+  /* Borders & Elevation Shadows */
+  --ra-border-subtle: rgba(247, 239, 230, 0.12);
+  --ra-border-strong: rgba(247, 239, 230, 0.25);
+  --ra-shadow-card: 0 12px 28px rgba(7, 4, 2, 0.45);
+  --ra-shadow-deep: 0 24px 56px rgba(5, 3, 1, 0.65);
+
+  /* Font Pairing (zero external font requests) */
+  --ra-font-serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --ra-font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ra-font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+
+  /* Spacing & Radii */
+  --ra-nav-height: 76px;
+  --ra-radius-sm: 0.5rem;
+  --ra-radius-md: 1rem;
+  --ra-radius-lg: 1.5rem;
+
+  /* Z-index Scale (keeps navbar above cards/overlays) */
+  --ra-z-base: 1;
+  --ra-z-overlay: 10;
+  --ra-z-interactive: 20;
+  --ra-z-navbar: 1030;
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL BASE & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--ra-nav-height) + 1rem);
+}
+
+body {
+  font-family: var(--ra-font-sans);
+  background-color: var(--ra-bg-espresso);
+  color: var(--ra-text-oat);
+  line-height: 1.65;
+  padding-top: var(--ra-nav-height);
+  overflow-x: clip;
+}
+
+/* Clear keyboard focus indicator across all controls */
+:focus-visible {
+  outline: 2px solid var(--ra-accent-crema);
+  outline-offset: 3px;
+}
+
+/* Skip navigation link for screen readers & keyboard users */
+.ra-skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--ra-radius-sm);
+  background-color: var(--ra-accent-crema);
+  color: #1b110b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ra-skip-link:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY & SECTION HELPERS
+   -------------------------------------------------------------------------- */
+.ra-font-serif {
+  font-family: var(--ra-font-serif);
+}
+
+.ra-font-mono {
+  font-family: var(--ra-font-mono);
+}
+
+.ra-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--ra-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ra-accent-crema);
+  margin-bottom: 0.75rem;
+}
+
+.ra-lead {
+  color: var(--ra-text-latte);
+  max-width: 62ch;
+}
+
+.ra-text-muted {
+  color: var(--ra-text-cocoa);
+}
+
+.ra-section {
+  position: relative;
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--ra-border-subtle);
+}
+
+.ra-section-alt {
+  background-color: var(--ra-bg-roast);
+}
+
+/* --------------------------------------------------------------------------
+   4. NAVBAR & BUTTON OVERRIDES (BOOTSTRAP 5)
+   -------------------------------------------------------------------------- */
+.ra-navbar {
+  min-height: var(--ra-nav-height);
+  background-color: rgba(20, 15, 12, 0.92);
+  border-bottom: 1px solid var(--ra-border-subtle);
+  z-index: var(--ra-z-navbar);
+}
+
+.ra-navbar .navbar-brand {
+  color: var(--ra-text-oat);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ra-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ra-accent-caramel), var(--ra-accent-crema));
+  color: #1c1008;
+  font-family: var(--ra-font-serif);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.ra-navbar .nav-link {
+  color: var(--ra-text-latte);
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+.ra-navbar .nav-link:hover,
+.ra-navbar .nav-link:focus-visible {
+  color: var(--ra-text-oat);
+  background-color: rgba(247, 239, 230, 0.08);
+}
+
+/* Visible Demo Mode indicator pill */
+.ra-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--ra-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ra-accent-crema);
+  background-color: rgba(243, 182, 100, 0.14);
+  border: 1px solid rgba(243, 182, 100, 0.35);
+}
+
+.ra-demo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--ra-accent-crema);
+}
+
+/* Primary & Secondary CTA Buttons */
+.btn-ra-primary {
+  background: linear-gradient(135deg, var(--ra-accent-caramel), var(--ra-accent-crema));
+  color: #1c1008;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+}
+
+.btn-ra-primary:hover,
+.btn-ra-primary:focus-visible {
+  background: linear-gradient(135deg, var(--ra-accent-caramel-hover), #f8c67d);
+  color: #1c1008;
+}
+
+.btn-ra-outline {
+  color: var(--ra-text-oat);
+  border: 1px solid var(--ra-border-strong);
+  background-color: rgba(247, 239, 230, 0.04);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+}
+
+.btn-ra-outline:hover,
+.btn-ra-outline:focus-visible {
+  color: var(--ra-text-oat);
+  border-color: var(--ra-accent-crema);
+  background-color: rgba(243, 182, 100, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO & SEARCH PANEL
+   -------------------------------------------------------------------------- */
+.ra-hero {
+  position: relative;
+  padding: 4rem 0 4.5rem;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(224, 122, 56, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(243, 182, 100, 0.14), transparent 48%),
+    linear-gradient(180deg, #140f0c 0%, #1d1511 100%);
+  border-bottom: 1px solid var(--ra-border-subtle);
+}
+
+.ra-hero-visual {
+  border-radius: var(--ra-radius-lg);
+  border: 1px solid var(--ra-border-subtle);
+  background-color: var(--ra-bg-elevated);
+  padding: 1.25rem;
+  box-shadow: var(--ra-shadow-deep);
+}
+
+.ra-search-panel {
+  background-color: var(--ra-bg-card);
+  border: 1px solid var(--ra-border-strong);
+  border-radius: var(--ra-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--ra-shadow-deep);
+}
+
+/* Dark Bootstrap Form Overrides */
+.ra-form-control,
+.ra-form-select {
+  background-color: var(--ra-bg-input);
+  color: var(--ra-text-oat);
+  border: 1px solid var(--ra-border-strong);
+  border-radius: var(--ra-radius-sm);
+}
+
+.ra-form-control::placeholder {
+  color: var(--ra-text-cocoa);
+}
+
+.ra-form-control:focus,
+.ra-form-select:focus {
+  background-color: var(--ra-bg-input);
+  color: var(--ra-text-oat);
+  border-color: var(--ra-accent-crema);
+  box-shadow: 0 0 0 0.2rem rgba(243, 182, 100, 0.2);
+}
+
+.ra-quick-city {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--ra-border-subtle);
+  background-color: rgba(247, 239, 230, 0.05);
+  color: var(--ra-text-latte);
+  text-decoration: none;
+}
+
+.ra-quick-city:hover,
+.ra-quick-city:focus-visible {
+  color: var(--ra-text-oat);
+  border-color: var(--ra-accent-caramel);
+  background-color: rgba(224, 122, 56, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   6. VIBE SELECTOR CARDS (MULTI-SELECT)
+   -------------------------------------------------------------------------- */
+.ra-vibe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 1.35rem;
+  text-align: left;
+  border-radius: var(--ra-radius-md);
+  border: 1px solid var(--ra-border-subtle);
+  background-color: var(--ra-bg-card);
+  color: var(--ra-text-oat);
+  box-shadow: var(--ra-shadow-card);
+  cursor: pointer;
+}
+
+.ra-vibe-card:hover {
+  border-color: var(--ra-border-strong);
+}
+
+.ra-vibe-card.is-selected,
+.ra-vibe-card[aria-pressed="true"] {
+  border-color: var(--ra-accent-caramel);
+  background-color: rgba(224, 122, 56, 0.16);
+  box-shadow: 0 0 0 1px var(--ra-accent-caramel), var(--ra-shadow-card);
+}
+
+.ra-vibe-tag {
+  display: inline-block;
+  font-family: var(--ra-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ra-accent-crema);
+  margin-bottom: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. FILTER BAR & CAFÉ RESULT CARDS
+   -------------------------------------------------------------------------- */
+.ra-filter-bar {
+  background-color: var(--ra-bg-card);
+  border: 1px solid var(--ra-border-subtle);
+  border-radius: var(--ra-radius-md);
+  padding: 1.25rem;
+}
+
+.ra-cafe-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ra-bg-card);
+  border: 1px solid var(--ra-border-subtle);
+  border-radius: var(--ra-radius-md);
+  overflow: hidden;
+  box-shadow: var(--ra-shadow-card);
+}
+
+.ra-cafe-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: #231914;
+  overflow: hidden;
+}
+
+.ra-cafe-media img,
+.ra-cafe-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ra-match-pill {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--ra-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1c1008;
+  background-color: var(--ra-accent-crema);
+}
+
+.ra-price-pill {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--ra-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ra-text-oat);
+  background-color: rgba(20, 15, 12, 0.85);
+  border: 1px solid var(--ra-border-subtle);
+}
+
+.ra-facility-chip {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background-color: rgba(247, 239, 230, 0.07);
+  color: var(--ra-text-latte);
+  border: 1px solid var(--ra-border-subtle);
+}
+
+.ra-vibe-chip {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(224, 122, 56, 0.16);
+  color: var(--ra-accent-crema);
+  border: 1px solid rgba(224, 122, 56, 0.35);
+}
+
+.ra-reason-box {
+  background-color: rgba(116, 168, 126, 0.1);
+  border: 1px solid rgba(116, 168, 126, 0.28);
+  border-radius: var(--ra-radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.83rem;
+  color: #cfe4d3;
+}
+
+/* Empty & Error State Box */
+.ra-state-box {
+  border-radius: var(--ra-radius-md);
+  border: 1px dashed var(--ra-border-strong);
+  background-color: rgba(31, 23, 19, 0.7);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. ATMOSPHERE GALLERY & LOOKBOOK SECTIONS
+   -------------------------------------------------------------------------- */
+.ra-gallery-card {
+  border-radius: var(--ra-radius-md);
+  border: 1px solid var(--ra-border-subtle);
+  background-color: var(--ra-bg-card);
+  overflow: hidden;
+  height: 100%;
+}
+
+.ra-book-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  border-radius: var(--ra-radius-lg);
+  border: 1px solid var(--ra-border-strong);
+  background-color: var(--ra-bg-elevated);
+  padding: 2rem;
+  box-shadow: var(--ra-shadow-deep);
+}
+
+/* --------------------------------------------------------------------------
+   9. CAFÉ DETAILS PAGE (cafe.html)
+   -------------------------------------------------------------------------- */
+.ra-detail-panel {
+  background-color: var(--ra-bg-card);
+  border: 1px solid var(--ra-border-subtle);
+  border-radius: var(--ra-radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--ra-shadow-card);
+}
+
+.ra-review-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ra-border-subtle);
+}
+
+.ra-review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER & RESPONSIVE TWEAKS
+   -------------------------------------------------------------------------- */
+.ra-footer {
+  background-color: #0e0a08;
+  padding: 2.75rem 0;
+  color: var(--ra-text-cocoa);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767.98px) {
+  .ra-section {
+    padding: 3.25rem 0;
+  }
+
+  .ra-hero {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .ra-search-panel {
+    padding: 1.1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. LIVE API STATES & SAMPLE LABELS (ADDED AT END)
+   -------------------------------------------------------------------------- */
+.ra-sample-tag {
+  font-family: var(--ra-font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.ra-skeleton-card {
+  background-color: var(--ra-bg-card);
+  border: 1px solid var(--ra-border-subtle);
+  border-radius: var(--ra-radius-md);
+  overflow: hidden;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.ra-skeleton-block {
+  background-color: rgba(247, 239, 230, 0.08);
+  border-radius: var(--ra-radius-sm);
+}
+
+.ra-osm-note {
+  font-size: 0.8rem;
+  color: var(--ra-text-cocoa);
+}
+

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Details — Roast &amp; Aura</title>
+  <meta name="description" content="Detailed café atmosphere breakdown, amenities, hours, and vibe match reasoning." />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Base Design System -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Progressive CSS/SVG Animations Layer -->
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <a class="ra-skip-link" href="#detailMain">Skip to café details</a>
+
+  <!-- Navbar -->
+  <nav id="detailNav" class="navbar navbar-expand-lg navbar-dark fixed-top ra-navbar" aria-label="Detail page navigation">
+    <div class="container">
+      <a id="detailBrandLink" class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="ra-brand-mark" aria-hidden="true">R</span>
+        <span>Roast <span class="fw-light opacity-75">&amp; Aura</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <span id="detailModeBadge" class="ra-demo-badge" title="Live OpenStreetMap data with Sample price/rating">
+          <span class="ra-demo-dot" aria-hidden="true"></span>
+          <span>Live OSM Data</span>
+        </span>
+        <a id="backToResultsLink" href="index.html#results" class="btn btn-ra-outline btn-sm">
+          &larr; Back to Results
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="detailMain" class="py-5">
+    <div class="container">
+      <!-- Live status / error banner for invalid ID or network error -->
+      <div id="detailStatus" class="mb-4" aria-live="polite"></div>
+
+      <!-- Café Header Summary -->
+      <header id="detailHeaderCard" class="ra-detail-panel mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span id="detailMatchBadge" class="ra-vibe-chip">94% Vibe Match</span>
+              <span id="detailPriceBadge" class="ra-facility-chip">$$ Moderate</span>
+              <span id="detailRatingBadge" class="ra-facility-chip text-warning">&#9733; 4.7 (312 reviews)</span>
+            </div>
+            <h1 id="detailName" class="display-5 fw-bold ra-font-serif mb-2">
+              Banyan Courtyard Brews
+            </h1>
+            <p id="detailAddress" class="ra-lead mb-2">
+              Canal Road, Near GD Goenka School, Vesu, Surat, Gujarat 395007
+            </p>
+            <p id="detailDescription" class="small ra-text-muted mb-0">
+              Shaded garden courtyard with slow pour-overs, acoustic playlists, and breezy evening tables.
+            </p>
+          </div>
+          <div class="col-lg-4 d-flex flex-column align-items-lg-end gap-2">
+            <a
+              id="detailDirectionsBtn"
+              href="https://www.openstreetmap.org/?mlat=21.1418&mlon=72.7709#map=16/21.1418/72.7709"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ra-primary w-100 w-lg-auto"
+            >
+              Open Map &amp; Directions &nearr;
+            </a>
+            <span id="detailDistance" class="small ra-font-mono ra-text-muted">
+              Coordinates: 21.1418, 72.7709
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Photo Gallery + Why This Matches -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <section id="detailGallerySection" class="ra-detail-panel h-100" aria-label="Café gallery">
+            <h2 class="h5 fw-bold ra-font-serif mb-3">Atmosphere &amp; Gallery</h2>
+            <div id="detailGallery" class="row g-3">
+              <div class="col-12">
+                <div class="ra-cafe-media rounded-3">
+                  <svg viewBox="0 0 640 360" role="img" aria-label="Primary café visual preview">
+                    <rect width="640" height="360" fill="#2b1c15" />
+                    <circle cx="490" cy="95" r="68" fill="#f3b664" opacity="0.25" />
+                    <text x="320" y="185" text-anchor="middle" fill="#f7efe6" font-family="Georgia, serif" font-size="26">
+                      Courtyard Seating &amp; Roast Bar
+                    </text>
+                  </svg>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="ra-cafe-media rounded-3">
+                  <svg viewBox="0 0 320 200" role="img" aria-label="Evening lights vignette">
+                    <rect width="320" height="200" fill="#1f1510" />
+                    <text x="160" y="105" text-anchor="middle" fill="#d4c3b3" font-size="14">
+                      Garden Lights
+                    </text>
+                  </svg>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="ra-cafe-media rounded-3">
+                  <svg viewBox="0 0 320 200" role="img" aria-label="Pour-over brew station vignette">
+                    <rect width="320" height="200" fill="#231914" />
+                    <text x="160" y="105" text-anchor="middle" fill="#d4c3b3" font-size="14">
+                      Artisan Brew Bar
+                    </text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-5">
+          <section id="detailReasonsSection" class="ra-detail-panel h-100" aria-label="Vibe match explanation">
+            <span class="ra-eyebrow">Match Breakdown</span>
+            <h2 class="h4 fw-bold ra-font-serif mb-3">Why This Matches Your Vibe</h2>
+            <div id="detailMatchReasons" class="d-grid gap-2 mb-4">
+              <div class="ra-reason-box">
+                <strong>Nature &amp; Garden (+35 pts):</strong> Tagged with outdoor courtyard seating &amp; garden greenery.
+              </div>
+              <div class="ra-reason-box">
+                <strong>Cozy &amp; Warm (+30 pts):</strong> Specialty coffee &amp; warm bakery menu descriptors.
+              </div>
+              <div class="ra-reason-box">
+                <strong>Quality Signal (+15 pts):</strong> Rated 4.7 stars across 312 reviews.
+              </div>
+            </div>
+
+            <h3 class="h6 fw-bold text-uppercase ra-font-mono ra-text-muted mb-2">Facilities &amp; Tags</h3>
+            <div id="detailFacilities" class="d-flex flex-wrap gap-2">
+              <span class="ra-facility-chip">Outdoor Seating</span>
+              <span class="ra-facility-chip">Free Wi-Fi</span>
+              <span class="ra-facility-chip">Pet-Friendly</span>
+              <span class="ra-facility-chip">Vegetarian Menu</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Hours, Reviews & Location Card -->
+      <div class="row g-4">
+        <div class="col-md-5">
+          <section id="detailHoursSection" class="ra-detail-panel h-100" aria-label="Opening hours and location">
+            <h2 class="h5 fw-bold ra-font-serif mb-3">Hours &amp; Location</h2>
+            <p id="detailHours" class="small ra-lead mb-3">
+              Mon&ndash;Sun: 08:30 AM &ndash; 11:30 PM
+            </p>
+            <div class="p-3 rounded-3 border border-secondary border-opacity-25 bg-dark bg-opacity-25">
+              <div class="small fw-semibold text-light mb-1">Map Coordinates</div>
+              <div id="detailCoordsBox" class="small ra-font-mono ra-text-muted mb-2">
+                21.1418&deg; N, 72.7709&deg; E
+              </div>
+              <a
+                id="detailMapEmbedLink"
+                href="https://www.openstreetmap.org/?mlat=21.1418&mlon=72.7709#map=16/21.1418/72.7709"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="small text-warning text-decoration-none fw-semibold"
+              >
+                View Pin on OpenStreetMap &rarr;
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-md-7">
+          <section id="detailReviewsSection" class="ra-detail-panel h-100" aria-label="Guest reviews">
+            <h2 class="h5 fw-bold ra-font-serif mb-3">Guest Highlights</h2>
+            <div id="detailReviewsList">
+              <article class="ra-review-item">
+                <div class="d-flex justify-content-between small mb-1">
+                  <strong class="text-light">Sample Guest Review</strong>
+                  <span class="text-warning">&#9733; 5.0</span>
+                </div>
+                <p class="small ra-lead mb-0">
+                  Peaceful shaded patio in Vesu—great iced pour-over and welcoming staff for pets.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="detailFooter" class="ra-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <strong class="text-light">Roast &amp; Aura</strong> &mdash; Data &copy;
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">OpenStreetMap contributors, ODbL</a>
+      </div>
+      <div class="small">
+        <a id="detailHomeLink" href="index.html" class="text-warning text-decoration-none">Return to Discovery Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- App Logic (Modular plain JS: Storage -> API -> Scoring -> UI -> Coordinator) -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
